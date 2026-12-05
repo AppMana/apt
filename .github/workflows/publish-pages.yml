@@ -62,6 +62,10 @@ jobs:
         run: |
           scripts/download-release-debs.sh
 
+      - name: Copy debs from release images
+        run: |
+          scripts/download-image-debs.sh
+
       - name: Build signed repository (noble & resolute)
         env:
           CODENAMES: 'noble resolute'
