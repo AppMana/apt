@@ -29,7 +29,7 @@ concurrency:
 
 jobs:
   build:
-    if: ${{ github.actor == 'doctorpangloss' }}
+    if: ${{ contains(fromJSON('["doctorpangloss", "appmana-accounts"]'), github.actor) }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -85,7 +85,7 @@ jobs:
           path: public
 
   deploy:
-    if: ${{ github.actor == 'doctorpangloss' }}
+    if: ${{ contains(fromJSON('["doctorpangloss", "appmana-accounts"]'), github.actor) }}
     needs: build
     runs-on: ubuntu-latest
     environment:
